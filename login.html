@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1 class="logo">YourName</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="fade-in">
+    <h2>Login</h2>
+    <form id="loginForm" class="login-form">
+      <input type="text" id="username" placeholder="Username" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <p id="error" style="color:red;"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 YourName. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Dummy check
+      if (username === "user" && password === "1234") {
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "profile.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid credentials. Try user/1234.";
+      }
+    });
+  </script>
+</body>
+</html>
